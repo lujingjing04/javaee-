@@ -6,20 +6,23 @@ import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSessionEvent;
 import jdk.jshell.JShell;
 import org.apache.coyote.Request;
+import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
 import jakarta.servlet.http.HttpSession;
+
+import javax.naming.Name;
 import java.io.File;
 import java.io.IOException;
 import java.net.CookieStore;
-import java.util.Arrays;
-import java.util.List;
-import java.util.Locale;
+import java.util.*;
 
 @RequestMapping("/request")
-@RestController
+@Controller
 public class RequestController {
+
+
     //单个参数
     @RequestMapping("/login")
     public String login(String name) {
@@ -130,4 +133,63 @@ public class RequestController {
         }
         return "username：" + username;
     }
-}
+    @RequestMapping("/m11")
+    public String method11(HttpServletRequest request,HttpServletResponse response){
+        String userAgent=request.getHeader("User-Agent");
+        return "userAgent" +":"+userAgent;
+    }
+    @RequestMapping("/header")
+    public String header(@RequestHeader("User-Agent") String userAgent) {
+        return "userAgent:" + userAgent;
+    }
+
+    @RequestMapping("/index")
+    public Object index() {
+        return "/index.html";
+
+    }
+//    @ResponseBody
+    @RequestMapping("/returnData")
+    public String returnData(){
+        return "该方法返回数据";
+    }
+    @ResponseBody
+    @RequestMapping("returnHtml")
+    public String returnHtml(){
+        return "<h1>Hello,Html</h1>";
+    }
+//    @RequestMapping("/index2")
+//    public Object index2(){
+//        return "/a.js";
+//    }
+//    @RequestMapping("/index3")
+//    public Object index3(){
+//        return "/b.css";
+//    }
+    @RequestMapping("/returnJson")
+    @ResponseBody
+    public HashMap<String,String>returnJson(){
+        HashMap<String,String> map=new HashMap<>();
+        map.put("name","lisi");
+        map.put("age","22");
+        return map;
+    }
+    @RequestMapping("/setStatus")
+    @ResponseBody
+    public String setStatus(HttpServletResponse response){
+        response.setStatus(401);
+        return "状态码设置成功";
+    }
+    @RequestMapping(value = "/returnJson2",produces ="application/json;charset=utf-8")
+    @ResponseBody
+    public String returnJson2(){
+        return "{\"value\":1}";
+    }
+    @RequestMapping(value = "/setHeader")
+    @ResponseBody
+    public String setHeader(HttpServletResponse response){
+        response.setHeader("MyHeader","MyHeaderValue");
+        return "设置Header成功";
+    }
+    }
+
