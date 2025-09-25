@@ -19,7 +19,7 @@ import java.net.CookieStore;
 import java.util.*;
 
 @RequestMapping("/request")
-@Controller
+@RestController
 public class RequestController {
 
 
@@ -29,9 +29,13 @@ public class RequestController {
         return "接收参数name：" + name;
     }
 
-    //基本类型接收参数
-    @RequestMapping("/m1")
+//    //基本类型接收参数
+
+//    public Object getInt(int age) {
+//        return "接收到参数age:" + age;
+//    }
     //传递多个参数
+   @RequestMapping("/m1")
     public Object getInt(String name, String password) {
         return "接收到参数name:" + name + "   password:" + password;
     }
