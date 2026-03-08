@@ -3,4 +3,14 @@ captcha:
   height: 40
   session:
     key: CAPTCHA_SESSION_KEY
-    data: KAPTCHA_SESSION_DATE
+    date: KAPTCHA_SESSION_DATE
+
+logging:
+  level:
+    root: debug
+  file:
+    name: logger/springboot.log
+    logback:
+      rollingpolicy:
+        max-file-size: 1KB
+        file-name-pattern: ${LOG_FILE}.%d{yyyy-MM-dd}.%i
