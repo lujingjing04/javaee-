@@ -32,7 +32,7 @@
             height: 30px;
         }
 
-        #submit {
+        #btnSubmit {
             width: 350px;
             height: 40px;
             background-color: orange;
@@ -58,7 +58,7 @@
         <div class="row">
             <span>说什么:</span> <input type="text" name="" id="say">
         </div>
-        <input type="button" value="提交" id="submit" onclick="submit()">
+        <input type="button" value="提交" id="btnSubmit" onclick="sendMessage()">
         <!-- <div>A 对 B 说: hello</div> -->
     </div>
 
@@ -79,7 +79,7 @@ message.message + "</div>"; $(".container").append(divE); }
 
     }
         //在点击按钮的时候给服务器发送添加留⾔请求
-        function submit(){
+        function sendMessage(){
             //1. 获取留言的内容
             var from = $('#from').val();
             var to = $('#to').val();
